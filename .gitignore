@@ -1,0 +1,13 @@
+# 영상은 저작권 때문에 올리지 않음 (링크는 data/video_list.csv)
+data/raw_videos/
+data/videos/
+*.mp4
+
+# 스크립트로 다시 만들 수 있는 파일
+data/dataset/*.npz
+
+# Python, 에디터
+__pycache__/
+*.pyc
+.vscode/
+.idea/

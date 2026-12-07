@@ -1,0 +1,23 @@
+# Python 3.10.22
+# 설치: pip install -r requirements.txt
+
+# 학습·데이터셋
+torch==2.14.1
+numpy==1.26.4
+pandas==2.3.3
+matplotlib==3.10.9
+
+# 관절 추출
+mediapipe==0.10.21
+opencv-python==4.11.0.86
+protobuf==4.25.3
+tqdm==4.67.1
+pytubefix==10.2.1
+
+# 영상 다운로드
+yt-dlp==2026.10.21
+yt-dlp-ejs==0.8.0
+deno==2.9.8
+
+# 시각화
+viser==1.1.1
