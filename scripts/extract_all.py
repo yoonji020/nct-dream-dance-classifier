@@ -5,6 +5,9 @@
 #   → 수업 코드 p2_create_dataset.py 가 "폴더 이름 = 클래스 이름"으로 읽기 때문에 곡별 폴더로 나눔
 # 이미 있는 파일은 건너뜀 (중간에 꺼도 다시 실행하면 이어서 함)
 #
+# 테스트 영상(커버댄스): python scripts\extract_all.py --test
+#   data/videos_test → data/test_keypoints/{곡}/{곡}_{댄서}.npz
+#
 # 관절 추출은 수업 코드 p1_create_raw_keypoints.py 의 extract_3d_keypoints 를 그대로 사용
 
 import os
@@ -18,8 +21,9 @@ if ROOT not in sys.path:
 
 import scripts.p1_create_raw_keypoints as p1
 
-VIDEO_DIR = os.path.join(ROOT, "data", "videos")
-OUT_DIR = os.path.join(ROOT, "data", "raw_keypoints")
+TEST = "--test" in sys.argv
+VIDEO_DIR = os.path.join(ROOT, "data", "videos_test" if TEST else "videos")
+OUT_DIR = os.path.join(ROOT, "data", "test_keypoints" if TEST else "raw_keypoints")
 
 
 def main():

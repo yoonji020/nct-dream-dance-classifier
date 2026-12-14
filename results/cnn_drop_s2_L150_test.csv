@@ -1,0 +1,8 @@
+﻿model,window_acc,video_correct
+cnn_drop_s2_L150_Chenle,0.6819,6/6
+cnn_drop_s2_L150_Haechan,0.6514,6/6
+cnn_drop_s2_L150_Jaemin,0.655,6/6
+cnn_drop_s2_L150_Jeno,0.7111,6/6
+cnn_drop_s2_L150_Jisung,0.6411,6/6
+cnn_drop_s2_L150_Renjun,0.624,5/6
+ensemble,0.703,6/6

@@ -3,19 +3,25 @@
 #
 # 1) data\video_list.csv 에 song, member, url 을 한 줄씩 적는다
 # 2) 실행하면 data\raw_videos\{song}_{member}.mp4 로 저장된다
+#
+# 테스트 영상(커버댄스): python scripts\download_videos.py --test
+#   data\test_video_list.csv (song, dancer, url, start, end) → data\raw_videos_test\{song}_{dancer}.mp4
 # 3) 이미 같은 이름의 파일이 있으면 건너뛴다 (중간에 끊겨도 다시 실행하면 이어서 받음)
 #
 # 처음에는 수업 코드의 pytubefix를 썼지만, 유튜브가 봇으로 판단해서 전부 실패함
 # → 더 자주 업데이트되는 yt-dlp로 교체. yt-dlp는 유튜브 다운로드에 Deno(자바스크립트 실행기)가 필요함
 
 import os
+import sys
 import csv
 from urllib.parse import urlparse, parse_qs
 import yt_dlp
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LIST_PATH = os.path.join(ROOT, "data", "video_list.csv")
-OUT_DIR = os.path.join(ROOT, "data", "raw_videos")
+TEST = "--test" in sys.argv
+LIST_PATH = os.path.join(ROOT, "data", "test_video_list.csv" if TEST else "video_list.csv")
+OUT_DIR = os.path.join(ROOT, "data", "raw_videos_test" if TEST else "raw_videos")
+WHO = "dancer" if TEST else "member"          # 파일 이름 뒤쪽에 붙일 열
 os.makedirs(OUT_DIR, exist_ok=True)
 
 # 받을 영상 형식
@@ -44,7 +50,7 @@ def main():
     print(f"목록 {len(rows)}개")
     failed = []
     for r in rows:
-        name = f"{r['song'].strip()}_{r['member'].strip()}"
+        name = f"{r['song'].strip()}_{r[WHO].strip()}"
         out_path = os.path.join(OUT_DIR, f"{name}.mp4")
         if os.path.exists(out_path):
             print(f"  건너뜀 (이미 있음): {name}")

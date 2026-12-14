@@ -1,0 +1,8 @@
+﻿model,window_acc,video_correct
+cnn_weight_s1_L150_Chenle,0.6895,6/6
+cnn_weight_s1_L150_Haechan,0.6375,4/6
+cnn_weight_s1_L150_Jaemin,0.6586,6/6
+cnn_weight_s1_L150_Jeno,0.6842,6/6
+cnn_weight_s1_L150_Jisung,0.6878,6/6
+cnn_weight_s1_L150_Renjun,0.6972,6/6
+ensemble,0.7178,6/6

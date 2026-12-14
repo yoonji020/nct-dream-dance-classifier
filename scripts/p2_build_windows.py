@@ -5,6 +5,9 @@
 # 입력: data/raw_keypoints/{곡}/{곡}_{멤버}.npz
 # 출력: data/dataset/windows_L{길이}.npz, data/dataset/labels.json
 #
+# 테스트 영상(커버댄스): python scripts\p2_build_windows.py 30 --test
+#   data/test_keypoints → data/dataset/windows_L{길이}_test.npz  (labels.json은 학습용 것을 그대로 씀)
+#
 # 수업 코드 p2_create_dataset.py와 다른 점
 #   1) 학습/검증으로 미리 나누지 않고, 조각마다 "어느 멤버 영상인지"를 같이 저장한다
 #      → 학습 스크립트에서 멤버 기준으로 나눔 (멤버 한 명씩 빼고 돌아가며 테스트)
@@ -21,7 +24,11 @@ INPUT_DIR = ROOT / "data" / "raw_keypoints"
 OUTPUT_DIR = ROOT / "data" / "dataset"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-SEQ_LENGTH = int(sys.argv[1]) if len(sys.argv) > 1 else 30   # 조각 길이 (프레임)
+TEST = "--test" in sys.argv
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+SEQ_LENGTH = int(ARGS[0]) if ARGS else 30                     # 조각 길이 (프레임)
+if TEST:
+    INPUT_DIR = ROOT / "data" / "test_keypoints"
 STRIDE = 15                                                   # 조각 시작점 간격 (프레임, 0.5초)
 
 
@@ -74,7 +81,11 @@ def make_windows(frames, motion):
 # ---------------------------------------------------------------
 def main():
     songs = sorted(p.name for p in INPUT_DIR.iterdir() if p.is_dir())
-    labels = {song: i for i, song in enumerate(songs)}      # 예: {"Boom": 0, "HelloFuture": 1, "Ridin": 2}
+    if TEST:   # 테스트는 학습 때 정한 번호를 그대로 써야 함
+        with open(OUTPUT_DIR / "labels.json", encoding="utf-8") as f:
+            labels = json.load(f)
+    else:
+        labels = {song: i for i, song in enumerate(songs)}  # 예: {"Boom": 0, "HelloFuture": 1, "Ridin": 2}
 
     X, y, member, start = [], [], [], []
     print(f"조각 길이 {SEQ_LENGTH}프레임 ({SEQ_LENGTH / 30:.1f}초), 간격 {STRIDE}프레임\n")
@@ -93,11 +104,12 @@ def main():
                   + (f"  (빠진 프레임 때문에 {dropped}개 버림)" if dropped else ""))
 
     X = np.asarray(X, dtype=np.float32)
-    out = OUTPUT_DIR / f"windows_L{SEQ_LENGTH}.npz"
+    out = OUTPUT_DIR / f"windows_L{SEQ_LENGTH}{'_test' if TEST else ''}.npz"
     np.savez_compressed(out, X=X, y=np.asarray(y, dtype=np.int64),
                         member=np.asarray(member), start=np.asarray(start))
-    with open(OUTPUT_DIR / "labels.json", "w", encoding="utf-8") as f:
-        json.dump(labels, f, indent=2, ensure_ascii=False)
+    if not TEST:
+        with open(OUTPUT_DIR / "labels.json", "w", encoding="utf-8") as f:
+            json.dump(labels, f, indent=2, ensure_ascii=False)
 
     print(f"\n저장: {out}")
     print(f"X: {X.shape}  (조각 수, 프레임, 99)")

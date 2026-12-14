@@ -1,0 +1,7 @@
+﻿model,window_acc,video_correct
+cnn_L90_Chenle,0.618,5/6
+cnn_L90_Haechan,0.5699,6/6
+cnn_L90_Jaemin,0.6115,6/6
+cnn_L90_Jeno,0.6609,6/6
+cnn_L90_Jisung,0.6444,6/6
+cnn_L90_Renjun,0.6423,6/6

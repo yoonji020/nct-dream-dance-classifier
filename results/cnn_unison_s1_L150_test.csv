@@ -1,0 +1,8 @@
+﻿model,window_acc,video_correct
+cnn_unison_s1_L150_Chenle,0.6406,6/6
+cnn_unison_s1_L150_Haechan,0.668,5/6
+cnn_unison_s1_L150_Jaemin,0.6227,6/6
+cnn_unison_s1_L150_Jeno,0.7241,6/6
+cnn_unison_s1_L150_Jisung,0.6999,6/6
+cnn_unison_s1_L150_Renjun,0.7183,6/6
+ensemble,0.7371,6/6

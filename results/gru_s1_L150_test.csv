@@ -1,0 +1,8 @@
+﻿model,window_acc,video_correct
+gru_s1_L150_Chenle,0.6774,5/6
+gru_s1_L150_Haechan,0.6406,5/6
+gru_s1_L150_Jaemin,0.6658,6/6
+gru_s1_L150_Jeno,0.6869,6/6
+gru_s1_L150_Jisung,0.7124,6/6
+gru_s1_L150_Renjun,0.707,6/6
+ensemble,0.7317,6/6
